@@ -23,7 +23,7 @@ end
 Convert a `Spglib.Cell` to a `Crystal`; labels are the element symbols.
 """
 function CrystalBase.Crystal(cell::Spglib.Cell)
-    return Crystal(Matrix(cell.lattice), cell.positions, Int.(cell.atoms))
+    return Crystal(parent(cell.lattice), cell.positions, Int.(cell.atoms))
 end
 
 function CrystalBase.coupled_axes(crystal::Crystal; symprec::Real = 1.0e-5)

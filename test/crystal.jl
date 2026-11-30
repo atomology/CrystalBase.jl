@@ -96,6 +96,10 @@ end
 
 @testitem "Spglib extension" setup = [CrystalEnv] begin
     using Spglib
+
+    lattice = [4.0 1.0 0.0; 0.0 5.0 2.0; 0.0 0.0 6.0]
+    @test Crystal(Spglib.Cell(lattice, [[0.0, 0.0, 0.0]], [14])).lattice == lattice
+
     si = CrystalEnv.si
     cell = Spglib.Cell(si)
     @test cell.atoms == [14, 14]
